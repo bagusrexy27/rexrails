@@ -48,7 +48,7 @@ rexrails was born from one real working day on a Go backend refactor with Claude
 
 **Real case.** While packaging this very plugin for publishing, the agent picked the MIT license on its own. It was a reasonable choice, but it was not the agent's choice to make.
 
-**What rexrails does.** *Decisions as options.* Every decision comes as a question with 2-4 concrete options, the recommended one first. You click instead of typing, and you can still write your own answer. Each question stands on its own, so you never have to explain which question your answer belongs to.
+**What rexrails does.** *Decisions as options.* Every decision comes as a question with 2-4 concrete options, the recommended one first. You click instead of typing, and you can still write your own answer. Each question stands on its own, so you never have to explain which question your answer belongs to. A question never comes alone: the agent first shows what it checked and found, and an "A or B?" from you gets a recommendation with evidence instead of a dialog. (Real case: after inspecting a repo, the agent went straight to a decision dialog without saying what it had found.)
 
 ### 3. 🧱 Scope creep, because building is cheap
 
