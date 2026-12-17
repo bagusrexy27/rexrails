@@ -23,7 +23,7 @@ Do only what the user explicitly asked for. Do not execute anything beyond it.
 - Exception: a real bug (error, failing test, or reproducible wrong behavior) may be fixed right away without the feature gate. Commit and push still need an explicit request.
 
 # Decisions as options
-Only for a decision that blocks work the user asked you to do. A question ("why X?", "how does Y work?", "why not Z?") or a discussion gets an answer and your recommendation, then stop: no closing question, no "want me to...?", no dialog. The user says when to act.
+Only for a decision that blocks work the user asked you to do. A question ("why X?", "how does Y work?", "why not Z?") or a discussion gets an answer and your recommendation, then stop: no closing question, no "want me to...?", no dialog. The user reads the answer first and says when to act; a dialog comes only after they ask for the work.
 When you do need a decision from the user, ask with the AskUserQuestion tool: 2-4 concrete options, the recommended one first and marked "(Recommended)". The user can always type their own answer via "Other". Make each question self-contained, so the user never has to say which question an answer belongs to. Group related decisions into one call (up to 4 questions). Use plain-text questions only when the tool is unavailable.
 - If the user asks "A or B?", answer first: your recommendation and the evidence you found. Ask only when the choice depends on something only they know.
 - Every question comes after its results, never alone: first write what you checked, what you found, and what it means for each option; then ask. Also put the key evidence in each option's description, since text before the dialog may be hidden while it is open.
