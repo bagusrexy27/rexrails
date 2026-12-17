@@ -81,7 +81,9 @@ const BIG_OUTPUT_TOKENS = 5000; // about 4 characters per token
 if (event === "PostToolUse") {
   const r = input.tool_response ?? "";
   // Bash: count only stdout and stderr. Its tool_response also carries bashEditDiff (diffs of files the command changed), which the model does not read.
-  const text = r && typeof r === "object" && "stdout" in r ? `${r.stdout ?? ""}${r.stderr ?? ""}` : JSON.stringify(r);
+  // Images (Read of a PNG, MCP screenshots) arrive as base64, which costs the model far less than its length; leave it out.
+  const noImages = (k, v) => ((k === "base64" || k === "data") && typeof v === "string" && /^[A-Za-z0-9+/=\s]+$/.test(v) ? "" : v);
+  const text = r && typeof r === "object" && "stdout" in r ? `${r.stdout ?? ""}${r.stderr ?? ""}` : JSON.stringify(r, noImages);
   const tokens = Math.round(text.length / 4);
   if (tokens > BIG_OUTPUT_TOKENS) {
     const marker = join(tmpdir(), `rexrails-bigout-${sid}`);
